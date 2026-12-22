@@ -108,7 +108,10 @@ public final class PixelImageComparator implements ImageComparator {
         for (final Path alternative : result.getSavedImagePaths()) {
             final PixelCheckResult.Status status = doCompare(result, alternative);
             if (PixelCheckResult.Status.PASSED.equals(status)) {
+                // Any alternative is sufficient. Do not keep iterating after a match: later
+                // alternatives cannot change the outcome and would only add bookkeeping.
                 success = true;
+                break;
             }
         }
         saved.setImage(result.getCurrentImage());
